@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Budgeting for Rhode Island Small Businesses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Color Palette: Energetic & Playful -->
+    <!-- NEITHER Mermaid JS NOR SVG were used in this file. All visualizations are rendered using Chart.js on Canvas or structured with HTML and Tailwind CSS. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        .kpi-number {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1;
+            color: #118AB2;
+        }
+        .kpi-label {
+            font-size: 1.125rem;
+            color: #073B4C;
+            margin-top: 0.5rem;
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+            padding-left: 2.5rem;
+            border-left: 4px solid #FFD166;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -11px;
+            top: 0;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background-color: #118AB2;
+            border: 3px solid #f0f4f8;
+        }
+        .section-intro {
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+            color: #073B4C;
+            font-size: 1.125rem;
+            line-height: 1.75rem;
+            margin-bottom: 2.5rem;
+        }
+    </style>
+</head>
+<body class="text-[#073B4C]">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-16">
+            <img src="https://placehold.co/100x100/DC2626/ffffff?text=M" alt="Company Logo" class="mx-auto h-24 w-24 mb-4 rounded-full">
+            <h1 class="text-4xl md:text-6xl font-black text-[#073B4C] mb-4">Navigating the Tech Tide</h1>
+            <p class="text-xl md:text-2xl text-[#118AB2] font-semibold">IT Budgeting for Rhode Island's Technology-Reliant Small Businesses</p>
+        </header>
+
+        <section id="benchmarks" class="mb-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">The Big Picture: Benchmarking Your IT Spend</h2>
+            <p class="section-intro">
+                For technology-dependent small businesses in Rhode Island, strategic IT investment is not just an expense—it's a critical driver of growth and security. Understanding the typical spending benchmarks is the first step toward building a robust and competitive technology strategy.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="kpi-card">
+                    <div class="kpi-number">4-8%</div>
+                    <div class="kpi-label">of Annual Revenue is the Recommended IT Budget Range</div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-center mb-4">IT Spend as Percentage of Revenue</h3>
+                    <div class="chart-container h-64 md:h-80">
+                        <canvas id="revenuePercentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="per-employee" class="mb-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">A More Accurate Measure: Per-Employee Spending</h2>
+            <p class="section-intro">
+                While a percentage of revenue provides a broad benchmark, a more accurate way to budget is on a per-employee basis. This approach directly ties technology costs to the number of users and their specific needs, providing a more precise and scalable financial plan.
+            </p>
+            <div class="kpi-card max-w-2xl mx-auto">
+                <div class="kpi-number">$1,500 - $2,100</div>
+                <div class="kpi-label">Annual IT Spend Per Employee</div>
+                <p class="text-sm text-gray-500 mt-2">Based on a range of $125 to $175 per seat per month for a 10-49 employee company.</p>
+            </div>
+        </section>
+
+        <section id="evolution" class="mb-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">A Journey Through Time: The Evolution of IT Spending</h2>
+            <p class="section-intro">
+                The landscape of IT spending has dramatically shifted over the last three decades. What began as a capital-intensive focus on hardware has evolved into a flexible, service-oriented model, with an ever-increasing emphasis on security and intelligent automation. This projection shows a clear upward trend in IT investment as a core business function.
+            </p>
+            <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <h3 class="text-xl font-bold text-center mb-4">Projected IT Spend (% of Revenue), 2000-2030</h3>
+                <div class="chart-container h-80 md:h-96">
+                    <canvas id="spendingTrendChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="mt-12 max-w-4xl mx-auto">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h4 class="font-bold text-lg text-[#118AB2]">2000-2015: The Age of CapEx</h4>
+                    <p class="text-gray-600">Budgets were dominated by Capital Expenditures. The focus was on purchasing physical assets like on-premise servers, desktop computers, and perpetual software licenses. IT was primarily a support function.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h4 class="font-bold text-lg text-[#118AB2]">2015-2020: The Shift to OpEx & Cloud</h4>
+                    <p class="text-gray-600">A major transition towards Operational Expenditures occurred with the rise of cloud computing and Software-as-a-Service (SaaS). Businesses began 'renting' instead of 'owning' technology, gaining flexibility. Cybersecurity spending started to become a distinct budget item.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <h4 class="font-bold text-lg text-[#118AB2]">2020-2025: The Acceleration Era</h4>
+                    <p class="text-gray-600">The global pandemic accelerated digital transformation, forcing rapid adoption of remote work technologies. Spending surged on cloud collaboration tools, enhanced cybersecurity to protect a distributed workforce, and mobile hardware.</p>
+                </div>
+                <div class="timeline-item border-l-transparent">
+                    <div class="timeline-dot"></div>
+                    <h4 class="font-bold text-lg text-[#118AB2]">2025-2030: The Intelligence Age</h4>
+                    <p class="text-gray-600">The next wave of IT investment is projected to be driven by the integration of Artificial Intelligence (AI) to enhance efficiency, increasingly sophisticated cybersecurity measures to combat new threats, and continued migration to mature cloud environments.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="breakdown" class="mb-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Where Does the Money Go?</h2>
+            <p class="section-intro">
+                A modern IT budget is a diverse portfolio of investments. While hardware remains important, the largest shares are now typically allocated to the people who manage the technology and the software that empowers the business. This breakdown reflects a typical tech-reliant SMB with around 25 employees.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-center mb-4">Typical IT Budget Allocation</h3>
+                    <div class="chart-container h-80 md:h-96">
+                        <canvas id="budgetBreakdownChart"></canvas>
+                    </div>
+                </div>
+                <div class="text-left space-y-4">
+                    <div class="p-4 rounded-lg bg-gray-50 border-l-4 border-[#118AB2]">
+                        <h4 class="font-bold">IT Staffing & Support (40%)</h4>
+                        <p class="text-sm">The largest portion, covering in-house staff salaries or fees for Managed Service Providers (MSPs).</p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-gray-50 border-l-4 border-[#06D6A0]">
+                        <h4 class="font-bold">Software & Licensing (30%)</h4>
+                        <p class="text-sm">Includes productivity suites (e.g., Microsoft 365), CRM, accounting, and industry-specific applications.</p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-gray-50 border-l-4 border-[#FFD166]">
+                        <h4 class="font-bold">Hardware & Equipment (15%)</h4>
+                        <p class="text-sm">Laptops, servers, and network gear. Often managed on a 3-5 year refresh cycle.</p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-gray-50 border-l-4 border-[#FF6B6B]">
+                        <h4 class="font-bold">Cybersecurity (10%)</h4>
+                        <p class="text-sm">A critical and growing category for firewalls, endpoint protection, and employee training.</p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-gray-50 border-l-4 border-[#073B4C]">
+                        <h4 class="font-bold">Cloud & Infrastructure (5%)</h4>
+                        <p class="text-sm">Covers internet connectivity, phone systems (VoIP), data backup, and web hosting.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pitfalls" class="mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Common Budgeting Pitfalls to Avoid</h2>
+            <p class="section-intro">
+                 Creating a strategic IT budget is crucial, but it's just as important to avoid common mistakes that can lead to wasted money, security risks, and missed opportunities. By being aware of these pitfalls, you can build a more resilient and effective financial plan.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Pitfall 1: Short-Term Focus -->
+                <div class="bg-white rounded-lg shadow-xl p-6 flex flex-col items-center text-center space-y-4">
+                    <div class="flex items-center justify-center h-16 w-16 bg-[#FF6B6B] rounded-full text-white text-3xl font-bold mb-2">1</div>
+                    <h4 class="text-xl font-bold text-[#FF6B6B]">Short-Term Focus</h4>
+                    <p class="text-sm text-gray-700">**The Mistake:** Creating a static, annual budget that ignores long-term growth and technology refresh cycles.
+                    </p>
+                    <p class="text-sm text-[#118AB2] font-semibold">**How to Avoid:** Adopt a multi-year strategy and plan for refresh cycles and future projects.
+                    </p>
+                </div>
+                <!-- Pitfall 2: Hidden Costs -->
+                <div class="bg-white rounded-lg shadow-xl p-6 flex flex-col items-center text-center space-y-4">
+                    <div class="flex items-center justify-center h-16 w-16 bg-[#FF6B6B] rounded-full text-white text-3xl font-bold mb-2">2</div>
+                    <h4 class="text-xl font-bold text-[#FF6B6B]">Overlooking "Hidden" Costs</h4>
+                    <p class="text-sm text-gray-700">**The Mistake:** Only budgeting for hardware and software licenses, while missing recurring expenses like maintenance and training.
+                    </p>
+                    <p class="text-sm text-[#118AB2] font-semibold">**How to Avoid:** Conduct a thorough audit of all assets and services and build a 10-20% contingency fund.
+                    </p>
+                </div>
+                <!-- Pitfall 3: Cybersecurity -->
+                <div class="bg-white rounded-lg shadow-xl p-6 flex flex-col items-center text-center space-y-4">
+                    <div class="flex items-center justify-center h-16 w-16 bg-[#FF6B6B] rounded-full text-white text-3xl font-bold mb-2">3</div>
+                    <h4 class="text-xl font-bold text-[#FF6B6B]">Ignoring Cybersecurity</h4>
+                    <p class="text-sm text-gray-700">**The Mistake:** Treating cybersecurity as an optional expense instead of a non-negotiable core investment.
+                    </p>
+                    <p class="text-sm text-[#118AB2] font-semibold">**How to Avoid:** Dedicate a specific portion of the budget to firewalls, endpoint protection, and employee security training.
+                    </p>
+                </div>
+                <!-- Pitfall 4: Misalignment -->
+                <div class="bg-white rounded-lg shadow-xl p-6 flex flex-col items-center text-center space-y-4">
+                    <div class="flex items-center justify-center h-16 w-16 bg-[#FF6B6B] rounded-full text-white text-3xl font-bold mb-2">4</div>
+                    <h4 class="text-xl font-bold text-[#FF6B6B]">Misaligned with Goals</h4>
+                    <p class="text-sm text-gray-700">**The Mistake:** Creating an IT budget in isolation without input from other business departments.
+                    </p>
+                    <p class="text-sm text-[#118AB2] font-semibold">**How to Avoid:** Involve key stakeholders to ensure the IT budget supports strategic initiatives and goals.
+                    </p>
+                </div>
+                <!-- Pitfall 5: Cheapest Option -->
+                <div class="bg-white rounded-lg shadow-xl p-6 flex flex-col items-center text-center space-y-4">
+                    <div class="flex items-center justify-center h-16 w-16 bg-[#FF6B6B] rounded-full text-white text-3xl font-bold mb-2">5</div>
+                    <h4 class="text-xl font-bold text-[#FF6B6B]">Prioritizing "Cheapest"</h4>
+                    <p class="text-sm text-gray-700">**The Mistake:** Choosing technology based solely on the lowest price, ignoring quality, scalability, and TCO.
+                    </p>
+                    <p class="text-sm text-[#118AB2] font-semibold">**How to Avoid:** Evaluate technology based on its value and potential for long-term growth and efficiency.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="text-center p-6 bg-gray-800 text-gray-300 mt-12">
+        <p>Data synthesized from industry reports by Gartner, Forrester, and CompTIA. This infographic provides generalized benchmarks for small businesses in Rhode Island.</p>
+    </footer>
+
+    <script>
+        const vibrantPalette = ['#118AB2', '#06D6A0', '#FFD166', '#FF6B6B', '#073B4C'];
+
+        function wrapLabel(label) {
+            const maxLength = 16;
+            if (typeof label !== 'string' || label.length <= maxLength) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).length > maxLength) {
+                    lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine = currentLine ? currentLine + ' ' + word : word;
+                }
+            }
+            if (currentLine) {
+                lines.push(currentLine);
+            }
+            return lines;
+        }
+
+        const tooltipTitleCallback = function(tooltipItems) {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+              return label.join(' ');
+            } else {
+              return label;
+            }
+        };
+
+        const defaultPlugins = {
+            legend: {
+                position: 'bottom',
+                 labels: {
+                    font: {
+                        size: 14,
+                        family: 'Inter'
+                    }
+                }
+            },
+            tooltip: {
+                callbacks: {
+                    title: tooltipTitleCallback
+                },
+                bodyFont: {
+                    size: 14,
+                    family: 'Inter'
+                },
+                titleFont: {
+                    size: 16,
+                    family: 'Inter'
+                }
+            }
+        };
+
+        new Chart(document.getElementById('revenuePercentChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['IT Budget (4-8%)', 'Other Revenue (92-96%)'],
+                datasets: [{
+                    data: [6, 94],
+                    backgroundColor: [vibrantPalette[0], '#e0e7ff'],
+                    borderColor: '#ffffff',
+                    borderWidth: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: defaultPlugins
+            }
+        });
+
+        new Chart(document.getElementById('spendingTrendChart'), {
+            type: 'line',
+            data: {
+                labels: ['2000', '2005', '2010', '2015', '2020', '2025', '2030 (proj.)'],
+                datasets: [{
+                    label: 'IT Spend as % of Revenue',
+                    data: [2.5, 3.0, 3.2, 4.0, 5.5, 6.5, 7.5],
+                    fill: true,
+                    backgroundColor: 'rgba(17, 138, 178, 0.2)',
+                    borderColor: vibrantPalette[0],
+                    tension: 0.3,
+                    pointBackgroundColor: vibrantPalette[0],
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Percentage of Revenue (%)' }
+                    }
+                },
+                plugins: defaultPlugins
+            }
+        });
+
+        const breakdownLabels = ['IT Staffing & Support', 'Software & Licensing', 'Hardware & Equipment', 'Cybersecurity', 'Cloud & Infrastructure'];
+        new Chart(document.getElementById('budgetBreakdownChart'), {
+            type: 'doughnut',
+            data: {
+                labels: breakdownLabels.map(wrapLabel),
+                datasets: [{
+                    data: [40, 30, 15, 10, 5],
+                    backgroundColor: vibrantPalette,
+                    borderColor: '#ffffff',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: defaultPlugins
+            }
+        });
+
+    </script>
+</body>
+</html>
